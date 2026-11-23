@@ -9,7 +9,7 @@
   display: grid;
   min-height: var(--stage-control-size);
   grid-template-columns: var(--stage-control-size) minmax(0, 1fr);
-  background-color: rgb(8 10 12 / 82%);
+  background-color: var(--color-brand-carbon-glass);
   transition: background-color var(--default-transition-duration) var(--ease-brand);
 }
 
@@ -61,12 +61,25 @@
   transition: color var(--default-transition-duration) var(--ease-brand);
 }
 
+.navigationLink::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: var(--color-brand-cyan);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--default-transition-duration) var(--ease-brand);
+}
+
 .navigationLink[aria-current='page'] {
   color: var(--color-brand-soft-white);
 }
 
 .navigationLink[aria-current='page']::after {
-  display: none;
+  transform: scaleX(1);
 }
 
 .languageControl {
@@ -109,7 +122,11 @@
   }
 
   .navigationLink:hover {
-    color: #71d9ed;
+    color: var(--color-brand-cyan);
+  }
+
+  .navigationLink:hover::after {
+    transform: scaleX(1);
   }
 }
 
@@ -178,5 +195,25 @@
   :global(site-header) .navigationLink,
   :global(site-header) .languageSelect {
     font-size: 0.56rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navigationLink::after {
+    opacity: 0;
+    transform: none;
+    transition: none;
+  }
+
+  .navigationLink[aria-current='page']::after {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
+  .navigationLink:hover::after {
+    opacity: 1;
+    transform: none;
   }
 }

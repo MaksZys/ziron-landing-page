@@ -22,5 +22,10 @@ test('Every page footer links to the official social channels', async ({ page })
         'true',
       );
     }
+
+    await expect(footer.getByRole('link', { name: 'Privacy policy' })).toHaveAttribute(
+      'href',
+      '?view=privacy&lang=en',
+    );
   }
 });

@@ -1,13 +1,7 @@
 .contactView {
-  --contact-ink: #080a0c;
-  --contact-metal: #171b1e;
-  --contact-paper: #f2f4f3;
-  --contact-steel: #9ca7aa;
-  --contact-cyan: #71d9ed;
-
   min-height: 100dvh;
-  background: var(--contact-ink);
-  color: var(--contact-paper);
+  background: var(--color-brand-carbon);
+  color: var(--color-brand-ceramic);
 }
 
 .hero {
@@ -27,7 +21,7 @@
   flex-direction: column;
   justify-content: center;
   container-type: inline-size;
-  background: var(--contact-metal);
+  background: var(--color-brand-metal);
 }
 
 .eyebrow,
@@ -43,13 +37,13 @@
 
 .eyebrow {
   margin: 0 0 2rem;
-  color: var(--contact-steel);
+  color: var(--color-brand-steel);
 }
 
 .intro h1 {
   max-width: max(5ch, min-content);
   margin: 0;
-  color: var(--contact-cyan);
+  color: var(--color-brand-cyan);
   font-size: clamp(2.75rem, 18cqi, 7rem);
   font-weight: 700;
   letter-spacing: -0.025rem;
@@ -63,7 +57,7 @@
   font-size: clamp(1.05rem, 1.5vw, 1.35rem);
   font-weight: 500;
   letter-spacing: calc(-0.025 * clamp(1.05rem, 1.5vw, 1.35rem));
-  line-height: 1.4;
+  line-height: 1.42;
 }
 
 .directContact {
@@ -74,13 +68,15 @@
 
 .directContact a {
   width: fit-content;
-  color: var(--contact-paper);
+  color: var(--color-brand-ceramic);
   font-family: var(--font-mono);
   font-size: clamp(0.9rem, 1.2vw, 1.1rem);
   font-weight: 700;
-  text-decoration-color: var(--contact-cyan);
+  text-decoration-line: underline;
+  text-decoration-color: var(--color-brand-cyan);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.35rem;
+  transition: color var(--default-transition-duration) var(--ease-brand);
 }
 
 .form {
@@ -88,7 +84,7 @@
   flex-direction: column;
   justify-content: center;
   gap: 1.5rem;
-  background: var(--contact-ink);
+  background: var(--color-brand-carbon);
 }
 
 .fieldGrid {
@@ -98,23 +94,48 @@
 }
 
 .form label {
+  position: relative;
   display: grid;
   gap: 0.7rem;
 }
 
+.form label::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: var(--color-brand-cyan);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+  transition: transform var(--default-transition-duration) var(--ease-brand);
+  content: '';
+}
+
+.form label:focus-within::after {
+  transform: scaleX(1);
+}
+
 .form label span {
-  color: var(--contact-steel);
+  color: var(--color-brand-steel);
+  transition: color var(--default-transition-duration) var(--ease-brand);
+}
+
+.form label:focus-within span {
+  color: var(--color-brand-ceramic);
 }
 
 .form input,
 .form textarea {
+  display: block;
   box-sizing: border-box;
   width: 100%;
   border: 0;
-  border-bottom: 1px solid #586267;
+  border-bottom: 1px solid var(--color-brand-metal-seam);
   border-radius: 0;
   padding: 0.85rem 0;
-  color: var(--contact-paper);
+  color: var(--color-brand-ceramic);
   background: transparent;
   font: inherit;
   line-height: 1.4;
@@ -129,8 +150,7 @@
 
 .form input:focus,
 .form textarea:focus {
-  border-color: var(--contact-cyan);
-  background: rgb(113 217 237 / 8%);
+  background: var(--color-brand-cyan-wash);
 }
 
 .form button {
@@ -141,22 +161,25 @@
   gap: 2rem;
   border: 0;
   padding: 0.9rem 1rem 0.9rem 1.25rem;
-  color: var(--contact-ink);
-  background: var(--contact-cyan);
+  color: var(--color-brand-carbon);
+  background: var(--color-brand-cyan);
   cursor: pointer;
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0;
+  line-height: 1;
   text-transform: uppercase;
   transition: background-color var(--default-transition-duration) var(--ease-brand), transform var(--default-transition-duration) var(--ease-brand);
 }
 
 .formActions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   width: 100%;
   justify-content: space-between;
+  gap: 1rem;
   margin-top: 0.5rem;
 }
 
@@ -164,55 +187,80 @@
   width: 1.25rem;
   height: 1.25rem;
   flex: none;
-}
-
-.form button:hover {
-  background: var(--contact-paper);
-  transform: translate(0.2rem, -0.2rem);
+  transition: transform var(--default-transition-duration) var(--ease-brand);
 }
 
 .form .clearDraft {
   min-height: auto;
   padding: 0;
-  color: var(--contact-paper);
+  color: var(--color-brand-ceramic);
   background: transparent;
   text-decoration: underline;
-  text-decoration-color: var(--contact-cyan);
+  text-decoration-color: var(--color-brand-cyan);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.25rem;
+  transition: color var(--default-transition-duration) var(--ease-brand);
 }
 
-.form .clearDraft:hover {
-  color: var(--contact-cyan);
-  background: transparent;
-  transform: none;
+@media (hover: hover) and (pointer: fine) {
+  .form button[type='submit']:hover {
+    background: var(--color-brand-ceramic);
+    transform: translate(var(--motion-lift-offset), calc(var(--motion-lift-offset) * -1));
+  }
+
+  .form button[type='submit']:hover svg {
+    transform: translate(var(--motion-arrow-nudge), calc(var(--motion-arrow-nudge) * -1));
+  }
+
+  .form .clearDraft:hover {
+    color: var(--color-brand-cyan);
+    background: transparent;
+    transform: none;
+  }
+
+  .directContact a:hover,
+  .termsNote a:hover {
+    color: var(--color-brand-cyan);
+  }
+}
+
+.form button[type='submit']:active {
+  transform: translate(var(--motion-press-offset), calc(var(--motion-press-offset) * -1));
 }
 
 .form button:focus-visible,
 .form .clearDraft:focus-visible,
-.directContact a:focus-visible {
-  outline: 2px solid var(--contact-cyan);
+.directContact a:focus-visible,
+.termsNote a:focus-visible {
+  outline: 2px solid var(--color-brand-cyan);
   outline-offset: 0.3rem;
 }
 
 .formNote {
   max-width: 27rem;
   margin: 0;
-  color: var(--contact-steel);
+  color: var(--color-brand-steel);
+  transition: color var(--default-transition-duration) var(--ease-brand);
+}
+
+.formNoteActive {
+  color: var(--color-brand-ceramic);
 }
 
 .termsNote {
   margin: -0.75rem 0 0;
-  color: var(--contact-steel);
+  color: var(--color-brand-steel);
   font-size: 0.8rem;
   line-height: 1.5;
 }
 
 .termsNote a {
-  color: var(--contact-paper);
-  text-decoration-color: var(--contact-cyan);
+  color: var(--color-brand-ceramic);
+  text-decoration-line: underline;
+  text-decoration-color: var(--color-brand-cyan);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.25rem;
+  transition: color var(--default-transition-duration) var(--ease-brand);
 }
 
 @media (max-width: 47.999rem) {
@@ -232,5 +280,22 @@
 
   .fieldGrid {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .form label::after {
+    transform: none;
+    opacity: 0;
+  }
+
+  .form label:focus-within::after {
+    opacity: 1;
+  }
+
+  .form button[type='submit']:hover,
+  .form button[type='submit']:active,
+  .form button[type='submit']:hover svg {
+    transform: none;
   }
 }

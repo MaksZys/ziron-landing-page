@@ -1,50 +1,45 @@
+:global(project-intro) {
+  display: block;
+}
+
 .intro {
-  position: relative;
   display: flex;
-  min-height: 42rem;
+  min-height: 100%;
   flex-direction: column;
   justify-content: center;
-  padding: clamp(7rem, 13vw, 11rem) clamp(2rem, 7vw, 7rem) clamp(4rem, 8vw, 7rem);
-  background: var(--color-project-ink);
-  color: var(--color-project-paper);
+  padding: clamp(3.5rem, 7vw, 7rem) clamp(2rem, 7vw, 7rem);
+  background: var(--color-brand-carbon);
+  color: var(--color-brand-ceramic);
 }
 
-.rail {
-  position: absolute;
-  top: 22%;
-  bottom: 22%;
-  left: 0;
-  width: 0.45rem;
-  background: var(--color-project-cyan);
-}
-
-.projectMark {
-  display: grid;
-  width: 3.25rem;
-  height: 3.25rem;
-  place-items: center;
-  align-self: flex-start;
-  margin: 0 0 clamp(2rem, 4vw, 3rem);
-  background: var(--color-project-paper);
-  color: var(--color-project-ink);
+.projectIndex {
+  margin: 0 0 clamp(1.25rem, 2.5vw, 2rem);
+  color: var(--color-brand-steel);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.4;
+  text-transform: uppercase;
 }
 
 .category {
   max-width: 28rem;
   margin: clamp(1.25rem, 2vw, 1.75rem) 0 0;
-  color: var(--color-project-steel);
-  font-family: var(--font-project-utility);
-  font-size: clamp(0.68rem, 0.85vw, 0.85rem);
+  color: var(--color-brand-steel);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0;
+  line-height: 1.4;
   text-transform: uppercase;
 }
 
 .title {
   max-width: max(9ch, min-content);
   margin: 0;
-  color: var(--color-project-cyan);
-  font-family: var(--font-project-display);
+  color: var(--color-brand-cyan);
+  font-family: var(--font-sans);
   font-size: clamp(3.25rem, 6.8vw, 6.8rem);
   font-weight: 700;
   letter-spacing: -0.025rem;
@@ -53,25 +48,20 @@
 }
 
 .summary {
-  max-width: 38rem;
-  margin: clamp(2.5rem, 5vw, 4rem) 0 0;
-  font-family: var(--font-project-utility);
-  font-size: clamp(0.78rem, 1vw, 1rem);
-  font-weight: 700;
-  line-height: 1.55;
-  text-transform: uppercase;
+  max-width: 35rem;
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+  color: var(--color-brand-soft-white);
+  font-family: var(--font-body);
+  font-size: clamp(1.05rem, 1.55vw, 1.35rem);
+  font-weight: 500;
+  letter-spacing: calc(-0.025 * clamp(1.05rem, 1.55vw, 1.35rem));
+  line-height: 1.42;
 }
 
 @media (max-width: 47.999rem) {
   .intro {
     min-height: auto;
-    padding: 4rem 1.5rem 4.5rem 2rem;
-  }
-
-  .rail {
-    top: 3.75rem;
-    bottom: 3.75rem;
-    width: 0.3rem;
+    padding: 3.5rem 1.25rem 4rem;
   }
 
   .title {

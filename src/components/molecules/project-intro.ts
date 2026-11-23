@@ -1,7 +1,6 @@
 import { LitElement, html } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 
-import '../atoms/logo';
 import styles from './project-intro.module.css';
 
 @customElement('project-intro')
@@ -16,6 +15,9 @@ export class ProjectIntro extends LitElement {
   headingLevel = 2;
 
   @property()
+  projectIndex = '';
+
+  @property()
   summary = '';
 
   @property()
@@ -28,10 +30,9 @@ export class ProjectIntro extends LitElement {
   protected override render() {
     return html`
       <section class=${styles.intro} aria-labelledby=${this.headingId}>
-        <div class=${styles.rail} aria-hidden="true"></div>
-        <div class=${styles.projectMark} aria-hidden="true">
-          <brand-logo variant="mark"></brand-logo>
-        </div>
+        ${this.projectIndex
+          ? html`<p class=${styles.projectIndex}>${this.projectIndex}</p>`
+          : ''}
         ${this.headingLevel === 1
           ? html`<h1 id=${this.headingId} class=${styles.title}>${this.title}</h1>`
           : html`<h2 id=${this.headingId} class=${styles.title}>${this.title}</h2>`}

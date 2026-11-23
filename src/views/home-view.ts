@@ -13,6 +13,8 @@ import styles from './home-view.module.css';
 
 @customElement('home-view')
 export class HomeView extends LitElement {
+  #mediaObserver?: IntersectionObserver;
+
   constructor() {
     super();
     updateWhenLocaleChanges(this);
@@ -20,6 +22,46 @@ export class HomeView extends LitElement {
 
   protected override createRenderRoot() {
     return this;
+  }
+
+  protected override firstUpdated() {
+    const mediaFrames = this.querySelectorAll<HTMLElement>(
+      `.${styles.heroMedia}, .${styles.workMedia}`,
+    );
+
+    if (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      typeof IntersectionObserver === 'undefined'
+    ) {
+      mediaFrames.forEach((frame) => {
+        frame.classList.add(styles.mediaSettled);
+      });
+      return;
+    }
+
+    this.#mediaObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) {
+            return;
+          }
+
+          entry.target.classList.add(styles.mediaSettled);
+          this.#mediaObserver?.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.15 },
+    );
+
+    mediaFrames.forEach((frame) => {
+      this.#mediaObserver?.observe(frame);
+    });
+  }
+
+  override disconnectedCallback() {
+    this.#mediaObserver?.disconnect();
+    this.#mediaObserver = undefined;
+    super.disconnectedCallback();
   }
 
   protected override render() {
@@ -31,51 +73,54 @@ export class HomeView extends LitElement {
         <site-header .links=${getPrimaryNavigation()}></site-header>
 
         <section class=${styles.hero} aria-labelledby="home-title">
-          ${heroImage
-            ? html`<img
-                class=${styles.heroImage}
-                src=${heroImage.imageUrl}
-                alt=${heroImage.alt}
-                fetchpriority="high"
-              />`
-            : html`<div class=${styles.heroFallback}>
-                ${msg('Portfolio media is unavailable.', { id: 'home.mediaUnavailable' })}
-              </div>`}
-          <div class=${styles.heroShade} aria-hidden="true"></div>
+          <div class=${styles.heroColumn}>
+            <div class=${styles.heroContent}>
+              <p class=${styles.fieldNote}>
+                ${msg('FIELD NOTE / 01', { id: 'home.fieldNote' })}
+              </p>
+              <h1 id="home-title" class=${styles.title}>
+                ${msg('SHOW THE WORK', { id: 'home.titleFirst' })}<br />
+                ${msg('PEOPLE TRUST YOU TO DO.', { id: 'home.titleSecond' })}
+              </h1>
+              <p class=${styles.summary}>
+                ${msg(
+                  'Film, photography, drone and social content for agricultural, industrial and technical brands.',
+                  { id: 'home.summary' },
+                )}
+              </p>
+              <div class=${styles.actions}>
+                <a class=${styles.primaryAction} href=${localizedViewUrl('contact')}>
+                  ${msg('Plan a shoot', { id: 'home.contactAction' })}
+                  ${icon(ArrowUpRight)}
+                </a>
+                <a class=${styles.workAction} href="#selected-work">
+                  ${msg('See selected work', { id: 'home.workAction' })}
+                </a>
+              </div>
+            </div>
 
-          <div class=${styles.heroContent}>
-            <p class=${styles.fieldNote}>
-              ${msg('FIELD NOTE / 01', { id: 'home.fieldNote' })}
-            </p>
-            <h1 id="home-title" class=${styles.title}>
-              ${msg('SHOW THE WORK', { id: 'home.titleFirst' })}<br />
-              ${msg('PEOPLE TRUST YOU TO DO.', { id: 'home.titleSecond' })}
-            </h1>
-            <p class=${styles.summary}>
-              ${msg(
-                'Film, photography, drone and social content for agricultural, industrial and technical brands.',
-                { id: 'home.summary' },
-              )}
-            </p>
-            <div class=${styles.actions}>
-              <a class=${styles.primaryAction} href=${localizedViewUrl('contact')}>
-                ${msg('Plan a shoot', { id: 'home.contactAction' })}
-                ${icon(ArrowUpRight)}
-              </a>
-              <a class=${styles.workAction} href="#selected-work">
-                ${msg('See selected work', { id: 'home.workAction' })}
-              </a>
+            <div class=${styles.proofRail} aria-label=${msg('How we make the work credible', { id: 'home.proofLabel' })}>
+              <p>${msg('Trust, frame by frame', { id: 'home.proofTitle' })}</p>
+              <ol>
+                <li>${msg('Field', { id: 'home.proofField' })}</li>
+                <li>${msg('Detail', { id: 'home.proofDetail' })}</li>
+                <li>${msg('People', { id: 'home.proofPeople' })}</li>
+                <li>${msg('Scale', { id: 'home.proofScale' })}</li>
+              </ol>
             </div>
           </div>
 
-          <div class=${styles.proofRail} aria-label=${msg('How we make the work credible', { id: 'home.proofLabel' })}>
-            <p>${msg('Trust, frame by frame', { id: 'home.proofTitle' })}</p>
-            <ol>
-              <li>${msg('Field', { id: 'home.proofField' })}</li>
-              <li>${msg('Detail', { id: 'home.proofDetail' })}</li>
-              <li>${msg('People', { id: 'home.proofPeople' })}</li>
-              <li>${msg('Scale', { id: 'home.proofScale' })}</li>
-            </ol>
+          <div class=${styles.heroMedia}>
+            ${heroImage
+              ? html`<img
+                  class=${styles.heroImage}
+                  src=${heroImage.imageUrl}
+                  alt=${heroImage.alt}
+                  fetchpriority="high"
+                />`
+              : html`<div class=${styles.heroFallback}>
+                  ${msg('Portfolio media is unavailable.', { id: 'home.mediaUnavailable' })}
+                </div>`}
           </div>
         </section>
 
@@ -166,9 +211,13 @@ export class HomeView extends LitElement {
 
     return html`
       <a class=${styles.workCard} href=${`${localizedViewUrl('project')}#${section.anchor}`}>
-        <img src=${section.image.imageUrl} alt=${section.image.alt} loading="lazy" />
-        <span>${String(index + 1).padStart(2, '0')}</span>
-        <strong>${section.title}</strong>
+        <div class=${styles.workMedia}>
+          <img src=${section.image.imageUrl} alt=${section.image.alt} loading="lazy" />
+        </div>
+        <div class=${styles.workCaption}>
+          <span>${String(index + 1).padStart(2, '0')}</span>
+          <strong>${section.title}</strong>
+        </div>
       </a>
     `;
   }
