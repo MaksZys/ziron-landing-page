@@ -2,6 +2,13 @@
   border-radius: 0;
   background: transparent;
   color: var(--color-brand-soft-white);
+  transition:
+    background-color var(--default-transition-duration) var(--ease-brand),
+    color var(--default-transition-duration) var(--ease-brand);
+}
+
+.button :global(svg) {
+  transition: transform var(--default-transition-duration) var(--ease-brand);
 }
 
 .button:active {
@@ -18,5 +25,20 @@
   .button:hover {
     background: var(--color-brand-metal);
     color: var(--color-brand-ceramic);
+  }
+
+  .button:hover :global(svg) {
+    transform: translateX(var(--motion-arrow-nudge));
+  }
+
+  :global(gallery-arrow[direction='previous']) .button:hover :global(svg) {
+    transform: translateX(calc(var(--motion-arrow-nudge) * -1));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button:hover :global(svg),
+  :global(gallery-arrow[direction='previous']) .button:hover :global(svg) {
+    transform: none;
   }
 }

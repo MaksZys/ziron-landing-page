@@ -68,12 +68,14 @@ export class ProjectView extends LitElement {
         <div class=${styles.hero}>
           ${section.image
             ? html`
-                <img
-                  class=${styles.heroImage}
-                  src=${section.image.imageUrl}
-                  alt=${section.image.alt}
-                  fetchpriority=${index === 0 ? 'high' : 'auto'}
-                />
+                <div class=${styles.heroMedia}>
+                  <img
+                    class=${styles.heroImage}
+                    src=${section.image.imageUrl}
+                    alt=${section.image.alt}
+                    fetchpriority=${index === 0 ? 'high' : 'auto'}
+                  />
+                </div>
               `
             : html`<div class=${styles.heroFallback}>
                 ${msg('Project media is unavailable.', { id: 'project.mediaUnavailable' })}
@@ -85,6 +87,7 @@ export class ProjectView extends LitElement {
             })}
             .headingId=${headingId}
             .headingLevel=${index === 0 ? 1 : 2}
+            .projectIndex=${String(index + 1).padStart(2, '0')}
             .summary=${section.summary}
             .title=${section.title}
           ></project-intro>

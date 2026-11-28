@@ -78,7 +78,7 @@ test('Home page keeps its decision copy inside the mobile viewport', async ({ pa
     ).toBe(false);
 
     expect(
-      await page.locator('home-view .hero').evaluate((hero) => {
+      await page.locator('home-view section[class*="hero"]').evaluate((hero) => {
         const actions = hero.querySelector('[class*="actions"]')?.getBoundingClientRect();
         const proofRail = hero.querySelector('[class*="proofRail"]')?.getBoundingClientRect();
         const heroBounds = hero.getBoundingClientRect();
@@ -130,7 +130,7 @@ test('Home page keeps the desktop hero and localized sections inside their bound
     ).toBe(false);
 
     expect(
-      await page.locator('home-view .hero').evaluate((hero) => {
+      await page.locator('home-view section[class*="hero"]').evaluate((hero) => {
         const content = hero.querySelector('[class*="heroContent"]')?.getBoundingClientRect();
         const proofRail = hero.querySelector('[class*="proofRail"]')?.getBoundingClientRect();
 
@@ -140,7 +140,7 @@ test('Home page keeps the desktop hero and localized sections inside their bound
     ).toBe(true);
 
     expect(
-      await page.locator('home-view .sectionHeading').evaluate((heading) => {
+      await page.locator('home-view [class*="sectionHeading"]').evaluate((heading) => {
         const title = heading.querySelector('h2')?.getBoundingClientRect();
         const label = heading.querySelector('p:first-child')?.getBoundingClientRect();
         const summary = heading.querySelector('p:last-child')?.getBoundingClientRect();
@@ -154,7 +154,7 @@ test('Home page keeps the desktop hero and localized sections inside their bound
     ).toBe(true);
 
     expect(
-      await page.locator('home-view .processIntro').evaluate((intro) => {
+      await page.locator('home-view [class*="processIntro"]').evaluate((intro) => {
         const title = intro.querySelector('h2')?.getBoundingClientRect();
         const bounds = intro.getBoundingClientRect();
 

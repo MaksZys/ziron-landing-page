@@ -13,6 +13,8 @@ import styles from './home-view.module.css';
 
 @customElement('home-view')
 export class HomeView extends LitElement {
+  #mediaObserver?: IntersectionObserver;
+
   constructor() {
     super();
     updateWhenLocaleChanges(this);
@@ -20,6 +22,46 @@ export class HomeView extends LitElement {
 
   protected override createRenderRoot() {
     return this;
+  }
+
+  protected override firstUpdated() {
+    const mediaFrames = this.querySelectorAll<HTMLElement>(
+      `.${styles.heroMedia}, .${styles.workMedia}`,
+    );
+
+    if (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      typeof IntersectionObserver === 'undefined'
+    ) {
+      mediaFrames.forEach((frame) => {
+        frame.classList.add(styles.mediaSettled);
+      });
+      return;
+    }
+
+    this.#mediaObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) {
+            return;
+          }
+
+          entry.target.classList.add(styles.mediaSettled);
+          this.#mediaObserver?.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.15 },
+    );
+
+    mediaFrames.forEach((frame) => {
+      this.#mediaObserver?.observe(frame);
+    });
+  }
+
+  override disconnectedCallback() {
+    this.#mediaObserver?.disconnect();
+    this.#mediaObserver = undefined;
+    super.disconnectedCallback();
   }
 
   protected override render() {
@@ -31,16 +73,18 @@ export class HomeView extends LitElement {
         <site-header .links=${getPrimaryNavigation()}></site-header>
 
         <section class=${styles.hero} aria-labelledby="home-title">
-          ${heroImage
-            ? html`<img
-                class=${styles.heroImage}
-                src=${heroImage.imageUrl}
-                alt=${heroImage.alt}
-                fetchpriority="high"
-              />`
-            : html`<div class=${styles.heroFallback}>
-                ${msg('Portfolio media is unavailable.', { id: 'home.mediaUnavailable' })}
-              </div>`}
+          <div class=${styles.heroMedia}>
+            ${heroImage
+              ? html`<img
+                  class=${styles.heroImage}
+                  src=${heroImage.imageUrl}
+                  alt=${heroImage.alt}
+                  fetchpriority="high"
+                />`
+              : html`<div class=${styles.heroFallback}>
+                  ${msg('Portfolio media is unavailable.', { id: 'home.mediaUnavailable' })}
+                </div>`}
+          </div>
           <div class=${styles.heroShade} aria-hidden="true"></div>
 
           <div class=${styles.heroContent}>
@@ -166,9 +210,13 @@ export class HomeView extends LitElement {
 
     return html`
       <a class=${styles.workCard} href=${`${localizedViewUrl('project')}#${section.anchor}`}>
-        <img src=${section.image.imageUrl} alt=${section.image.alt} loading="lazy" />
-        <span>${String(index + 1).padStart(2, '0')}</span>
-        <strong>${section.title}</strong>
+        <div class=${styles.workMedia}>
+          <img src=${section.image.imageUrl} alt=${section.image.alt} loading="lazy" />
+        </div>
+        <div class=${styles.workCaption}>
+          <span>${String(index + 1).padStart(2, '0')}</span>
+          <strong>${section.title}</strong>
+        </div>
       </a>
     `;
   }

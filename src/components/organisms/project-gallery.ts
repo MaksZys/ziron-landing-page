@@ -11,6 +11,7 @@ import styles from './project-gallery.module.css';
 
 const SWIPE_DISTANCE_PX = 48;
 const PREVIEW_TRANSITION_DURATION_MS = 480;
+const BRAND_EASING = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
 @customElement('project-gallery')
 export class ProjectGallery extends LitElement {
@@ -26,6 +27,7 @@ export class ProjectGallery extends LitElement {
   private lastFocusedElement: HTMLElement | null = null;
   private isAnimating = false;
   private previousBodyOverflow = '';
+  private preloadedUrls = new Set<string>();
   private touchStartX: number | null = null;
   private touchStartY: number | null = null;
 
@@ -162,6 +164,7 @@ export class ProjectGallery extends LitElement {
     const sourceRect = source.getBoundingClientRect();
 
     this.activeIndex = index;
+    this.preloadAdjacentImages(index);
     await this.updateComplete;
 
     const dialog = this.querySelector<HTMLDialogElement>(`.${styles.lightbox}`);
@@ -219,8 +222,33 @@ export class ProjectGallery extends LitElement {
     }
 
     this.navigationDirection = offset > 0 ? 'forward' : 'backward';
-    this.activeIndex =
+    const nextIndex =
       (this.activeIndex + offset + this.images.length) % this.images.length;
+    this.activeIndex = nextIndex;
+    this.preloadAdjacentImages(nextIndex);
+  }
+
+  private preloadAdjacentImages(index: number) {
+    if (this.images.length <= 1) {
+      return;
+    }
+
+    const adjacentIndices = [
+      (index - 1 + this.images.length) % this.images.length,
+      (index + 1) % this.images.length,
+    ];
+
+    for (const adjacentIndex of adjacentIndices) {
+      const imageUrl = this.images[adjacentIndex]?.imageUrl;
+
+      if (!imageUrl || this.preloadedUrls.has(imageUrl)) {
+        continue;
+      }
+
+      this.preloadedUrls.add(imageUrl);
+      const preloadImage = new Image();
+      preloadImage.src = imageUrl;
+    }
   }
 
   private handleCancel(event: Event) {
@@ -344,7 +372,7 @@ export class ProjectGallery extends LitElement {
     const dialogFrames = [{ opacity: 0 }, { opacity: 1 }];
     const timing = {
       duration: PREVIEW_TRANSITION_DURATION_MS,
-      easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+      easing: BRAND_EASING,
       fill: 'forwards' as const,
     };
 
@@ -388,7 +416,7 @@ export class ProjectGallery extends LitElement {
     const closingTransform = `translate3d(${horizontalOffset}px, ${verticalOffset}px, 0) scale(${horizontalScale}, ${verticalScale})`;
     const timing = {
       duration: PREVIEW_TRANSITION_DURATION_MS,
-      easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+      easing: BRAND_EASING,
       fill: 'forwards' as const,
     };
     const imageAnimation = transitionImage.animate(

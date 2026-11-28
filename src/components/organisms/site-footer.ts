@@ -1,6 +1,8 @@
-import { LitElement, html } from 'lit';
+import { LitElement, html, nothing } from 'lit';
 import { customElement } from 'lit/decorators.js';
+import { msg, updateWhenLocaleChanges } from '@lit/localize';
 
+import { localizedViewUrl } from '../../localization';
 import styles from './site-footer.module.css';
 
 const SOCIAL_LINKS = [
@@ -12,11 +14,18 @@ const SOCIAL_LINKS = [
 
 @customElement('site-footer')
 export class SiteFooter extends LitElement {
+  constructor() {
+    super();
+    updateWhenLocaleChanges(this);
+  }
+
   protected override createRenderRoot() {
     return this;
   }
 
   protected override render() {
+    const currentView = new URLSearchParams(window.location.search).get('view');
+
     return html`
       <footer class=${styles.footer}>
         <nav aria-label="Social media">
@@ -33,6 +42,13 @@ export class SiteFooter extends LitElement {
             )}
           </ul>
         </nav>
+        <a
+          class=${styles.privacyLink}
+          href=${localizedViewUrl('privacy')}
+          aria-current=${currentView === 'privacy' ? 'page' : nothing}
+        >
+          ${msg('Privacy policy', { id: 'privacy.title' })}
+        </a>
       </footer>
     `;
   }

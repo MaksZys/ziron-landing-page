@@ -5,6 +5,7 @@ import { ArrowUpRight } from 'lucide';
 
 import { icon } from '../components/atoms/icon';
 import '../components/organisms/site-header';
+import '../components/organisms/site-footer';
 import { getPrimaryNavigation } from '../content/navigation';
 import { localeFromUrl, localizedViewUrl } from '../localization';
 import styles from './contact-view.module.css';
@@ -34,13 +35,26 @@ const hasDraftContent = (draft: ContactDraft) => Object.values(draft).some(Boole
 @customElement('contact-view')
 export class ContactView extends LitElement {
   private restoredDraft = this.readDraft();
+  private emailFeedbackTimer?: ReturnType<typeof window.setTimeout>;
 
   @state()
   private hasRestoredDraft = this.restoredDraft !== null;
 
+  @state()
+  private didTriggerEmail = false;
+
   constructor() {
     super();
     updateWhenLocaleChanges(this);
+  }
+
+  override disconnectedCallback() {
+    if (this.emailFeedbackTimer !== undefined) {
+      window.clearTimeout(this.emailFeedbackTimer);
+      this.emailFeedbackTimer = undefined;
+    }
+
+    super.disconnectedCallback();
   }
 
   protected override createRenderRoot() {
@@ -140,6 +154,17 @@ export class ContactView extends LitElement {
     );
 
     this.removeDraft();
+    this.didTriggerEmail = true;
+
+    if (this.emailFeedbackTimer !== undefined) {
+      window.clearTimeout(this.emailFeedbackTimer);
+    }
+
+    this.emailFeedbackTimer = window.setTimeout(() => {
+      this.didTriggerEmail = false;
+      this.emailFeedbackTimer = undefined;
+    }, 3000);
+
     window.location.assign(emailUrl.href);
   }
 
@@ -196,7 +221,10 @@ export class ContactView extends LitElement {
                   `
                 : null}
             </div>
-            <p class=${styles.formNote}>
+            <p
+              class=${this.didTriggerEmail ? `${styles.formNote} ${styles.formNoteActive}` : styles.formNote}
+              aria-live="polite"
+            >
               ${msg('Your email app will open with your message ready to send.', { id: 'contact.formNote' })}
             </p>
             <p class=${styles.termsNote}>
@@ -214,6 +242,7 @@ export class ContactView extends LitElement {
             </p>
           </form>
         </section>
+        <site-footer></site-footer>
       </main>
     `;
   }

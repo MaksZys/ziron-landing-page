@@ -1,14 +1,6 @@
 .projectView {
-  --color-project-ink: #0a0b0c;
-  --color-project-metal: #1b2023;
-  --color-project-cyan: #71d9ed;
-  --color-project-paper: #f2f4f3;
-  --color-project-steel: #9ca7aa;
-  --font-project-display: var(--font-sans);
-  --font-project-utility: var(--font-body);
-
   min-height: 100dvh;
-  background: var(--color-project-ink);
+  background: var(--color-brand-carbon);
 }
 
 .projectSection {
@@ -18,38 +10,46 @@
 .hero {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  height: calc(100dvh - var(--stage-control-size));
-  min-height: min(47rem, calc(100dvh - var(--stage-control-size)));
+  min-height: calc(100dvh - var(--stage-control-size));
+}
+
+.heroMedia {
+  position: relative;
+  min-height: 36rem;
+  overflow: hidden;
+  background: var(--color-brand-metal);
 }
 
 .heroImage {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  min-height: 42rem;
   object-fit: cover;
+  filter: saturate(0.62) contrast(1.08);
 }
 
 .heroFallback {
   display: grid;
-  min-height: 42rem;
+  min-height: 36rem;
   place-items: center;
   padding: 2rem;
-  background: var(--color-project-metal);
-  color: var(--color-project-paper);
-  font-family: var(--font-project-utility);
+  background: var(--color-brand-metal);
+  color: var(--color-brand-ceramic);
+  font-family: var(--font-body);
 }
 
 .contact {
   padding: clamp(5rem, 10vw, 10rem) clamp(1.25rem, 6vw, 7rem);
-  background: var(--color-project-cyan);
-  color: var(--color-project-ink);
+  background: var(--color-brand-cyan);
+  color: var(--color-brand-carbon);
 }
 
 .contactEyebrow {
   margin: 0;
-  color: #34535e;
-  font-family: var(--font-project-utility);
-  font-size: 0.72rem;
+  color: var(--color-brand-cyan-ink);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0;
   line-height: 1.4;
@@ -59,7 +59,7 @@
 .contact h2 {
   max-width: max(11ch, min-content);
   margin: 1.25rem 0 0;
-  font-family: var(--font-project-display);
+  font-family: var(--font-sans);
   font-size: clamp(3rem, 5.7vw, 7rem);
   font-weight: 700;
   letter-spacing: -0.025rem;
@@ -70,6 +70,7 @@
 .contactSummary {
   max-width: 35rem;
   margin: 2rem 0 0;
+  font-family: var(--font-body);
   font-size: clamp(1.05rem, 1.55vw, 1.35rem);
   font-weight: 500;
   letter-spacing: calc(-0.025 * clamp(1.05rem, 1.55vw, 1.35rem));
@@ -83,35 +84,56 @@
   gap: 2rem;
   margin-top: 2.5rem;
   padding: 0.9rem 1rem 0.9rem 1.25rem;
-  background: var(--color-project-ink);
-  color: var(--color-project-paper);
-  font-family: var(--font-project-utility);
+  background: var(--color-brand-carbon);
+  color: var(--color-brand-ceramic);
+  font-family: var(--font-body);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0;
   line-height: 1;
   text-decoration: none;
   text-transform: uppercase;
-  transition: background-color var(--default-transition-duration) var(--ease-brand), transform var(--default-transition-duration) var(--ease-brand);
+  transition:
+    background-color var(--default-transition-duration) var(--ease-brand),
+    color var(--default-transition-duration) var(--ease-brand),
+    transform var(--default-transition-duration) var(--ease-brand);
 }
 
 .contactAction svg {
   width: 1.25rem;
   height: 1.25rem;
   flex: none;
+  transition: transform var(--default-transition-duration) var(--ease-brand);
 }
 
 .contactAction:focus-visible {
   outline: 2px solid currentcolor;
-  outline-offset: 0.35rem;
+  outline-offset: 0.3rem;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .contactAction:hover {
-    background: var(--color-project-paper);
-    color: var(--color-project-ink);
-    transform: translate(0.2rem, -0.2rem);
+    background: var(--color-brand-ceramic);
+    color: var(--color-brand-carbon);
+    transform: translate(
+      var(--motion-lift-offset),
+      calc(var(--motion-lift-offset) * -1)
+    );
   }
+
+  .contactAction:hover svg {
+    transform: translate(
+      var(--motion-arrow-nudge),
+      calc(var(--motion-arrow-nudge) * -1)
+    );
+  }
+}
+
+.contactAction:active {
+  transform: translate(
+    var(--motion-press-offset),
+    calc(var(--motion-press-offset) * -1)
+  );
 }
 
 @media (max-width: 47.999rem) {
@@ -123,15 +145,22 @@
   .hero {
     grid-template-columns: 1fr;
     min-height: auto;
-    height: 100%;
   }
 
-  .heroImage {
+  .heroMedia {
     min-height: 0;
     height: 125vw;
   }
 
   .heroFallback {
     min-height: 65dvh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contactAction:hover,
+  .contactAction:active,
+  .contactAction:hover svg {
+    transform: none;
   }
 }

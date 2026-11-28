@@ -1,6 +1,11 @@
 .footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem 1.5rem;
   padding: 1.5rem clamp(1.25rem, 6vw, 7rem);
-  border-top: 1px solid rgb(233 237 238 / 20%);
+  border-top: 1px solid var(--color-brand-footer-seam);
   color: var(--color-brand-soft-white);
   background: var(--color-brand-carbon);
 }
@@ -14,7 +19,8 @@
   list-style: none;
 }
 
-.socialLinks a {
+.socialLinks a,
+.privacyLink {
   display: inline-flex;
   gap: 0.5rem;
   align-items: center;
@@ -23,9 +29,13 @@
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0;
-  text-decoration-color: var(--color-secondary);
+  line-height: 1.4;
+  text-decoration-line: underline;
+  text-decoration-color: var(--color-brand-cyan);
+  text-decoration-thickness: 1px;
   text-underline-offset: 0.3rem;
   text-transform: uppercase;
+  transition: color var(--default-transition-duration) var(--ease-brand);
 }
 
 .socialLinks svg {
@@ -42,6 +52,15 @@
   stroke-width: 2;
 }
 
-.socialLinks a:hover {
-  color: var(--color-secondary);
+.socialLinks a:focus-visible,
+.privacyLink:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 0.3rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .socialLinks a:hover,
+  .privacyLink:hover {
+    color: var(--color-brand-cyan);
+  }
 }
