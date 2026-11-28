@@ -264,7 +264,7 @@
 
 .outcomeList p {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.8rem;
   margin: 0;
   padding: 1rem 0;
@@ -279,6 +279,7 @@
 .outcomeList svg {
   width: 1em;
   height: 1em;
+  margin-top: 0.25em;
   flex: none;
   color: var(--color-brand-field-ink);
   transition:
