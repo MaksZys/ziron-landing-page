@@ -8,6 +8,7 @@ import '../components/organisms/site-header';
 import '../components/organisms/site-footer';
 import { ABOUT_HERO_IMAGE, getAboutProfiles } from '../content/about';
 import { getPrimaryNavigation } from '../content/navigation';
+import { localizedViewUrl } from '../localization';
 import styles from './about-view.module.css';
 
 @customElement('about-view')
@@ -149,7 +150,7 @@ export class AboutView extends LitElement {
           </div>
           <div class=${styles.contactDetails}>
             <p>${msg('Tell us what you need. We’ll put together the brief and take care of the production.', { id: 'about.contactSummary' })}</p>
-            <a class=${styles.contactAction} href="mailto:kontakt@ziron.pl">
+            <a class=${styles.contactAction} href=${localizedViewUrl('contact')}>
               ${msg('Write to us', { id: 'about.contactAction' })}
               ${icon(ArrowRight)}
             </a>
