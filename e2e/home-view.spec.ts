@@ -31,6 +31,26 @@ test('Home page makes the offer and project contact action clear in every locale
   }
 });
 
+test('See selected work scrolls to selected work every time it is clicked', async ({ page }) => {
+  await page.goto('/?lang=en');
+
+  const seeSelectedWork = page.getByRole('link', { name: 'See selected work' });
+  const selectedWork = page.locator('#selected-work');
+
+  for (let attempt = 1; attempt <= 2; attempt += 1) {
+    await seeSelectedWork.click();
+    await expect(page).toHaveURL('/?lang=en#selected-work');
+    await expect
+      .poll(() =>
+        selectedWork.evaluate((element) => Math.abs(Math.round(element.getBoundingClientRect().top) - 64)),
+      )
+      .toBeLessThanOrEqual(2);
+
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  }
+});
+
 test('selected work cards open their matching project sections', async ({ page }) => {
   const workSections = [
     'machinery-in-motion',

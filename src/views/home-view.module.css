@@ -288,6 +288,7 @@
 }
 
 .work {
+  scroll-margin-top: var(--stage-control-size);
   padding-block: clamp(5rem, 10vw, 10rem);
   background: var(--color-brand-metal);
 }
