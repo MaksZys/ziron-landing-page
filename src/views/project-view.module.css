@@ -1,5 +1,5 @@
 .projectView {
-  min-height: 100dvh;
+  min-height: 100svh;
   background: var(--color-brand-carbon);
 }
 
@@ -10,7 +10,7 @@
 .hero {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  min-height: calc(100dvh - var(--stage-control-size));
+  min-height: calc(100svh - var(--stage-control-size));
 }
 
 .heroMedia {
@@ -153,7 +153,7 @@
   }
 
   .heroFallback {
-    min-height: 65dvh;
+    min-height: 65svh;
   }
 }
 

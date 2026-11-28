@@ -216,7 +216,7 @@ Text blocks are never placed on top of a photograph. The home hero that fades a 
 - Gutter: `clamp(1.25rem, 6vw, 7rem)`.
 - Section padding block: `clamp(5rem, 10vw, 10rem)`.
 - Split gap: `clamp(3rem, 10vw, 11rem)`.
-- Full-height sections: `min-height: 100dvh`, or `calc(100dvh - var(--stage-control-size))` when the rail is in the flow. Never `100vh`. Never `h-screen`.
+- Full-height sections: `min-height: 100svh`, or `calc(100svh - var(--stage-control-size))` when the rail is in the flow, so mobile address-bar resizing does not cause layout jumps while scrolling. Use `100dvh` only for fixed overlays/modals where background scroll is locked. Never `100vh`. Never `h-screen`.
 
 Breakpoints, already tokenized: `40rem`, `48rem`, `64rem`, `80rem`.
 

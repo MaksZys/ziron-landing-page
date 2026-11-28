@@ -1,5 +1,5 @@
 .privacyView {
-  min-height: 100dvh;
+  min-height: 100svh;
   background: var(--color-brand-carbon);
   color: var(--color-brand-soft-white);
 }

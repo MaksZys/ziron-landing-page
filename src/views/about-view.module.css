@@ -1,5 +1,5 @@
 .aboutView {
-  min-height: 100dvh;
+  min-height: 100svh;
   overflow: clip;
   background: var(--color-brand-carbon);
   color: var(--color-brand-ceramic);
@@ -62,7 +62,7 @@
 
 .hero {
   display: grid;
-  height: calc(100dvh - var(--stage-control-size));
+  height: calc(100svh - var(--stage-control-size));
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
