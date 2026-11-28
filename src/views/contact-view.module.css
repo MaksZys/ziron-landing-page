@@ -1,12 +1,12 @@
 .contactView {
-  min-height: 100dvh;
+  min-height: 100svh;
   background: var(--color-brand-carbon);
   color: var(--color-brand-ceramic);
 }
 
 .hero {
   display: grid;
-  min-height: calc(100dvh - var(--stage-control-size));
+  min-height: calc(100svh - var(--stage-control-size));
   grid-template-columns: minmax(16rem, 0.9fr) minmax(20rem, 1.1fr);
 }
 
