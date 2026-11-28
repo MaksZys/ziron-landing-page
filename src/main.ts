@@ -132,15 +132,32 @@ function handleLinkClick(event: MouseEvent) {
   const nextView = getViewFromSearch(nextUrl.search);
 
   if (nextView === currentView) {
-    if (nextUrl.hash && nextUrl.hash !== currentUrl.hash) {
+    const scrollBehavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? 'instant'
+      : 'smooth';
+
+    if (nextUrl.hash) {
+      const targetId = decodeURIComponent(nextUrl.hash.slice(1));
+      const target = targetId ? document.getElementById(targetId) : null;
+
+      if (target) {
+        event.preventDefault();
+        if (nextUrl.hash !== currentUrl.hash || nextUrl.search !== currentUrl.search) {
+          window.history.pushState(null, '', `${nextUrl.search}${nextUrl.hash}`);
+        }
+        target.scrollIntoView({ behavior: scrollBehavior });
+      }
       return;
     }
 
     if (nextUrl.search === currentUrl.search) {
       event.preventDefault();
+      if (currentUrl.hash) {
+        window.history.replaceState(null, '', nextUrl.search || nextUrl.pathname);
+      }
       window.scrollTo({
         top: 0,
-        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+        behavior: scrollBehavior,
       });
     }
     return;
