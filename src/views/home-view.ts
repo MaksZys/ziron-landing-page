@@ -73,43 +73,6 @@ export class HomeView extends LitElement {
         <site-header .links=${getPrimaryNavigation()}></site-header>
 
         <section class=${styles.hero} aria-labelledby="home-title">
-          <div class=${styles.heroColumn}>
-            <div class=${styles.heroContent}>
-              <p class=${styles.fieldNote}>
-                ${msg('FIELD NOTE / 01', { id: 'home.fieldNote' })}
-              </p>
-              <h1 id="home-title" class=${styles.title}>
-                ${msg('SHOW THE WORK', { id: 'home.titleFirst' })}<br />
-                ${msg('PEOPLE TRUST YOU TO DO.', { id: 'home.titleSecond' })}
-              </h1>
-              <p class=${styles.summary}>
-                ${msg(
-                  'Film, photography, drone and social content for agricultural, industrial and technical brands.',
-                  { id: 'home.summary' },
-                )}
-              </p>
-              <div class=${styles.actions}>
-                <a class=${styles.primaryAction} href=${localizedViewUrl('contact')}>
-                  ${msg('Plan a shoot', { id: 'home.contactAction' })}
-                  ${icon(ArrowUpRight)}
-                </a>
-                <a class=${styles.workAction} href="#selected-work">
-                  ${msg('See selected work', { id: 'home.workAction' })}
-                </a>
-              </div>
-            </div>
-
-            <div class=${styles.proofRail} aria-label=${msg('How we make the work credible', { id: 'home.proofLabel' })}>
-              <p>${msg('Trust, frame by frame', { id: 'home.proofTitle' })}</p>
-              <ol>
-                <li>${msg('Field', { id: 'home.proofField' })}</li>
-                <li>${msg('Detail', { id: 'home.proofDetail' })}</li>
-                <li>${msg('People', { id: 'home.proofPeople' })}</li>
-                <li>${msg('Scale', { id: 'home.proofScale' })}</li>
-              </ol>
-            </div>
-          </div>
-
           <div class=${styles.heroMedia}>
             ${heroImage
               ? html`<img
@@ -121,6 +84,42 @@ export class HomeView extends LitElement {
               : html`<div class=${styles.heroFallback}>
                   ${msg('Portfolio media is unavailable.', { id: 'home.mediaUnavailable' })}
                 </div>`}
+          </div>
+          <div class=${styles.heroShade} aria-hidden="true"></div>
+
+          <div class=${styles.heroContent}>
+            <p class=${styles.fieldNote}>
+              ${msg('FIELD NOTE / 01', { id: 'home.fieldNote' })}
+            </p>
+            <h1 id="home-title" class=${styles.title}>
+              ${msg('SHOW THE WORK', { id: 'home.titleFirst' })}<br />
+              ${msg('PEOPLE TRUST YOU TO DO.', { id: 'home.titleSecond' })}
+            </h1>
+            <p class=${styles.summary}>
+              ${msg(
+                'Film, photography, drone and social content for agricultural, industrial and technical brands.',
+                { id: 'home.summary' },
+              )}
+            </p>
+            <div class=${styles.actions}>
+              <a class=${styles.primaryAction} href=${localizedViewUrl('contact')}>
+                ${msg('Plan a shoot', { id: 'home.contactAction' })}
+                ${icon(ArrowUpRight)}
+              </a>
+              <a class=${styles.workAction} href="#selected-work">
+                ${msg('See selected work', { id: 'home.workAction' })}
+              </a>
+            </div>
+          </div>
+
+          <div class=${styles.proofRail} aria-label=${msg('How we make the work credible', { id: 'home.proofLabel' })}>
+            <p>${msg('Trust, frame by frame', { id: 'home.proofTitle' })}</p>
+            <ol>
+              <li>${msg('Field', { id: 'home.proofField' })}</li>
+              <li>${msg('Detail', { id: 'home.proofDetail' })}</li>
+              <li>${msg('People', { id: 'home.proofPeople' })}</li>
+              <li>${msg('Scale', { id: 'home.proofScale' })}</li>
+            </ol>
           </div>
         </section>
 

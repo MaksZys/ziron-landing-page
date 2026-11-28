@@ -31,26 +31,6 @@ export class ProjectView extends LitElement {
       <main class=${styles.projectView}>
         <site-header .links=${getPrimaryNavigation()}></site-header>
 
-        <nav
-          class=${styles.projectIndex}
-          aria-label=${msg('Selected work', { id: 'home.workEyebrow' })}
-        >
-          <ol class=${styles.projectIndexList}>
-            ${workSections.map(
-              (section, index) => html`
-                <li class=${styles.projectIndexItem}>
-                  <a class=${styles.projectIndexLink} href=${`#${section.anchor}`}>
-                    <span class=${styles.projectIndexNumber}>
-                      ${String(index + 1).padStart(2, '0')}
-                    </span>
-                    <span class=${styles.projectIndexTitle}>${section.title}</span>
-                  </a>
-                </li>
-              `,
-            )}
-          </ol>
-        </nav>
-
         ${workSections.map((section, index) => this.renderProjectSection(section, index))}
 
         <section class=${styles.contact} aria-labelledby="project-contact-title">

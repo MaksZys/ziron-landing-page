@@ -3,75 +3,6 @@
   background: var(--color-brand-carbon);
 }
 
-.projectIndex {
-  padding: 0 clamp(1.25rem, 6vw, 7rem);
-  border-bottom: 1px solid var(--color-brand-metal-seam);
-  background: var(--color-brand-carbon);
-}
-
-.projectIndexList {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.25rem clamp(1.25rem, 3vw, 2.5rem);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.projectIndexItem {
-  max-width: 100%;
-  min-width: 0;
-}
-
-.projectIndexLink {
-  position: relative;
-  display: inline-flex;
-  max-width: 100%;
-  min-height: 2.75rem;
-  align-items: center;
-  gap: 0.5rem;
-  padding-block: 0.5rem;
-  color: var(--color-brand-soft-white);
-  font-family: var(--font-body);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0;
-  line-height: 1.4;
-  text-decoration: none;
-  text-transform: uppercase;
-  transition: color var(--default-transition-duration) var(--ease-brand);
-}
-
-.projectIndexLink::after {
-  content: '';
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 1px;
-  background: var(--color-brand-cyan);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--default-transition-duration) var(--ease-brand);
-}
-
-.projectIndexNumber {
-  flex: none;
-  color: var(--color-brand-steel);
-  transition: color var(--default-transition-duration) var(--ease-brand);
-}
-
-.projectIndexTitle {
-  min-width: 0;
-  overflow-wrap: break-word;
-}
-
-.projectIndexLink:focus-visible {
-  outline: 2px solid currentcolor;
-  outline-offset: 0.3rem;
-}
-
 .projectSection {
   scroll-margin-top: var(--stage-control-size);
 }
@@ -181,15 +112,6 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .projectIndexLink:hover,
-  .projectIndexLink:hover .projectIndexNumber {
-    color: var(--color-brand-cyan);
-  }
-
-  .projectIndexLink:hover::after {
-    transform: scaleX(1);
-  }
-
   .contactAction:hover {
     background: var(--color-brand-ceramic);
     color: var(--color-brand-carbon);
@@ -236,21 +158,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .projectIndexLink::after,
   .contactAction:hover,
   .contactAction:active,
   .contactAction:hover svg {
     transform: none;
-  }
-
-  .projectIndexLink::after {
-    opacity: 0;
-    transition: opacity var(--duration-reduced);
-  }
-}
-
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
-  .projectIndexLink:hover::after {
-    opacity: 1;
   }
 }
