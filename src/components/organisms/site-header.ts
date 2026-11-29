@@ -146,11 +146,11 @@ export class SiteHeader extends LitElement {
               return html`
                 <li>
                   <a
-                    class=${styles.navigationLink}
+                    class=${`${styles.navigationLink} ${link.href === shopLink.href ? styles.navigationShopLink : ''}`}
                     href=${link.href}
                     aria-current=${isCurrent ? 'page' : nothing}
                   >
-                    ${link.label}
+                    <span>${link.label}</span>
                   </a>
                 </li>
               `;

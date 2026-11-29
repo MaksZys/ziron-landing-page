@@ -87,6 +87,18 @@
   transform: scaleX(1);
 }
 
+.navigationShopLink {
+  transition: color var(--default-transition-duration) var(--ease-brand);
+}
+
+.navigationShopLink span {
+  transition: transform var(--default-transition-duration) var(--ease-brand);
+}
+
+.navigationShopLink::after {
+  background: var(--color-brand-ziron-red);
+}
+
 .languageControl {
   display: inline-flex;
   margin-inline-start: var(--spacing-5);
@@ -138,6 +150,14 @@
 
   .navigationLink:hover::after {
     transform: scaleX(1);
+  }
+
+  .navigationShopLink:hover {
+    color: var(--color-brand-ziron-red);
+  }
+
+  .navigationShopLink:hover span {
+    transform: scale(1.15);
   }
 }
 
@@ -284,13 +304,20 @@
     display: flex;
     gap: 0.6rem;
     align-items: center;
+    transition: color var(--default-transition-duration) var(--ease-brand);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .mobileMenuShopLink:hover {
+      color: var(--color-brand-ziron-red);
+    }
   }
 
   .mobileMenuShopIcon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: var(--color-brand-ceramic);
+    color: inherit;
   }
 
   .mobileMenuShopIcon svg {
@@ -385,6 +412,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .navigationShopLink span {
+    transition: none;
+  }
   .navigationLink::after {
     opacity: 0;
     transform: none;
@@ -393,6 +423,12 @@
 
   .navigationLink[aria-current='page']::after {
     opacity: 1;
+    transform: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
+  .navigationShopLink:hover span {
     transform: none;
   }
 }
