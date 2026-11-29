@@ -534,6 +534,10 @@
         <source>About</source>
         <target>About</target>
       </trans-unit>
+      <trans-unit id="nav.close">
+        <source>Close navigation</source>
+        <target>Close navigation</target>
+      </trans-unit>
       <trans-unit id="nav.contact">
         <source>Contact</source>
         <target>Contact</target>
@@ -542,13 +546,25 @@
         <source>Homepage</source>
         <target>Homepage</target>
       </trans-unit>
+      <trans-unit id="nav.open">
+        <source>Open navigation</source>
+        <target>Open navigation</target>
+      </trans-unit>
       <trans-unit id="nav.primary">
         <source>Primary navigation</source>
         <target>Primary navigation</target>
       </trans-unit>
+      <trans-unit id="nav.shop">
+        <source>Shop</source>
+        <target>Shop</target>
+      </trans-unit>
       <trans-unit id="nav.work">
         <source>Work</source>
         <target>Work</target>
+      </trans-unit>
+      <trans-unit id="social.follow">
+        <source>Follow us</source>
+        <target>Follow us</target>
       </trans-unit>
       <trans-unit id="project.category">
         <source>Film production / Campaign 2026</source>

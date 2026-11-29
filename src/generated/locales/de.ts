@@ -104,9 +104,12 @@
 'menu.close': `Schließen`,
 'menu.explore': `Entdecken`,
 'nav.about': `Über uns`,
+'nav.close': `Navigation schließen`,
 'nav.contact': `Kontakt`,
 'nav.home': `Startseite`,
+'nav.open': `Navigation öffnen`,
 'nav.primary': `Hauptnavigation`,
+'nav.shop': `Shop`,
 'nav.work': `Arbeiten`,
 'privacy.changes.heading': `9. Änderungen dieser Datenschutzerklärung`,
 'privacy.changes.summary': `Der Verantwortliche behält sich das Recht vor, Änderungen an dieser Datenschutzerklärung vorzunehmen.`,
@@ -156,5 +159,6 @@
 'project.processSummary': `Wir haben die Arbeit aus nächster Nähe begleitet und ihre Schritte, Details und Entscheidungen zu einer klaren Geschichte verdichtet.`,
 'project.scaleSummary': `Wir haben den Umfang der Arbeit ins Bild gesetzt, damit sie so greifbar wirkt wie im echten Leben.`,
 'project.summary': `Maschinen posieren nicht. Sie arbeiten. Wir haben ihre Stärke dort gezeigt, wo sie am authentischsten ist – in Staub, Schnee, Regen und bei voller Fahrt.`,
+'social.follow': `Folgen Sie uns`,
     };
   

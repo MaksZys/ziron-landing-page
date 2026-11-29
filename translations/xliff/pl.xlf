@@ -534,6 +534,10 @@
         <source>About</source>
         <target>O nas</target>
       </trans-unit>
+      <trans-unit id="nav.close">
+        <source>Close navigation</source>
+        <target>Zamknij nawigację</target>
+      </trans-unit>
       <trans-unit id="nav.contact">
         <source>Contact</source>
         <target>Kontakt</target>
@@ -542,13 +546,25 @@
         <source>Homepage</source>
         <target>Strona Główna</target>
       </trans-unit>
+      <trans-unit id="nav.open">
+        <source>Open navigation</source>
+        <target>Otwórz nawigację</target>
+      </trans-unit>
       <trans-unit id="nav.primary">
         <source>Primary navigation</source>
         <target>Nawigacja główna</target>
       </trans-unit>
+      <trans-unit id="nav.shop">
+        <source>Shop</source>
+        <target>Sklep</target>
+      </trans-unit>
       <trans-unit id="nav.work">
         <source>Work</source>
         <target>Realizacje</target>
+      </trans-unit>
+      <trans-unit id="social.follow">
+        <source>Follow us</source>
+        <target>Obserwuj nas</target>
       </trans-unit>
       <trans-unit id="project.category">
         <source>Film production / Campaign 2026</source>

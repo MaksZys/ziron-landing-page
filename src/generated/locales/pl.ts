@@ -104,9 +104,12 @@
 'menu.close': `Zamknij`,
 'menu.explore': `Odkrywaj`,
 'nav.about': `O nas`,
+'nav.close': `Zamknij nawigację`,
 'nav.contact': `Kontakt`,
 'nav.home': `Strona Główna`,
+'nav.open': `Otwórz nawigację`,
 'nav.primary': `Nawigacja główna`,
+'nav.shop': `Sklep`,
 'nav.work': `Realizacje`,
 'privacy.changes.heading': `9. Zmiany w polityce prywatności`,
 'privacy.changes.summary': `Administrator zastrzega sobie prawo do wprowadzania zmian w niniejszej polityce prywatności.`,
@@ -156,5 +159,6 @@
 'project.processSummary': `Towarzyszyliśmy pracy z bliska i zamieniliśmy jej kolejne etapy, detale oraz decyzje w czytelną historię.`,
 'project.scaleSummary': `Ujęliśmy skalę działania tak, by była równie odczuwalna jak na miejscu.`,
 'project.summary': `Maszyny nie pozują. Pracują. Pokazaliśmy ich siłę tam, gdzie widać ją najlepiej - w pyle, śniegu, deszczu i przy pełnym tempie pracy.`,
+'social.follow': `Obserwuj nas`,
     };
   
