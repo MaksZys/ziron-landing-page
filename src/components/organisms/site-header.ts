@@ -51,6 +51,8 @@ export class SiteHeader extends LitElement {
     window.removeEventListener('keydown', this.handleKeydown);
     window.removeEventListener('resize', this.handleViewportResize);
     document.body.removeAttribute('data-mobile-menu-open');
+    document.documentElement.style.removeProperty('--shop-ripple-x');
+    document.documentElement.style.removeProperty('--shop-ripple-y');
     super.disconnectedCallback();
   }
 
@@ -81,6 +83,14 @@ export class SiteHeader extends LitElement {
 
   private closeMobileMenu() {
     this.isMobileMenuOpen = false;
+  }
+
+  private positionShopRipple(event: PointerEvent) {
+    const link = event.currentTarget as HTMLAnchorElement;
+    const { left, top, width, height } = link.getBoundingClientRect();
+    const { style } = document.documentElement;
+    style.setProperty('--shop-ripple-x', `${left + width / 2}px`);
+    style.setProperty('--shop-ripple-y', `${top + height / 2}px`);
   }
 
   private handleKeydown = (event: KeyboardEvent) => {
@@ -140,15 +150,18 @@ export class SiteHeader extends LitElement {
         <nav class=${styles.navigation} aria-label=${msg('Primary navigation', { id: 'nav.primary' })}>
           <ul class=${styles.navigationList}>
             ${desktopLinks.map((link) => {
+              const isShop = link === shopLink;
               const linkView = new URLSearchParams(link.href).get('view');
               const isCurrent = !link.href.startsWith('https://') && linkView === currentView;
 
               return html`
                 <li>
                   <a
-                    class=${`${styles.navigationLink} ${link.href === shopLink.href ? styles.navigationShopLink : ''}`}
+                    class=${`${styles.navigationLink} ${isShop ? styles.navigationShopLink : ''}`}
                     href=${link.href}
                     aria-current=${isCurrent ? 'page' : nothing}
+                    ?data-shop-hover=${isShop}
+                    @pointerenter=${isShop ? this.positionShopRipple : nothing}
                   >
                     <span>${link.label}</span>
                   </a>
