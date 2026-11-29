@@ -1,5 +1,29 @@
 @import "tailwindcss" source("../");
 
+@property --site-accent {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #71d9ed;
+}
+
+@property --site-mark-accent {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #8cedff;
+}
+
+@property --shop-ripple-radius {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --accent-button-hover {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
 @plugin "daisyui" {
   themes: false;
 }
@@ -16,7 +40,7 @@
   --color-base-content: oklch(94% 0.01 85);
   --color-primary: oklch(62% 0.21 253);
   --color-primary-content: oklch(98% 0.008 250);
-  --color-secondary: #71d9ed;
+  --color-secondary: var(--site-accent);
   --color-secondary-content: oklch(18% 0.04 253);
   --color-accent: oklch(72% 0.13 48);
   --color-accent-content: oklch(17% 0.025 48);
@@ -72,13 +96,13 @@
   --color-brand-ceramic: #f7fafa;
   --color-brand-soft-white: #e9edee;
   --color-brand-steel: #929ca3;
-  --color-brand-cyan: #71d9ed;
+  --color-brand-cyan: var(--site-accent);
   --color-brand-ziron-red: #a62b29;
   --color-brand-cyan-ink: #34535e;
   --color-brand-field-ink: #4a646d;
   --color-brand-ceramic-seam: #a6b0b3;
   --color-brand-metal-seam: #516066;
-  --color-brand-cyan-wash: rgb(113 217 237 / 8%);
+  --color-brand-cyan-wash: color-mix(in srgb, var(--site-accent) 8%, transparent);
   --color-brand-carbon-glass: rgb(8 10 12 / 82%);
   --color-brand-footer-seam: rgb(233 237 238 / 20%);
 
@@ -99,6 +123,51 @@
   --motion-press-offset: 0.1rem;
   --motion-lift-offset: 0.2rem;
   --motion-arrow-nudge: 0.18rem;
+}
+
+:root {
+  --site-accent: #71d9ed;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :root:has([data-shop-hover]:hover) {
+    --site-accent: var(--color-brand-ziron-red);
+    --site-mark-accent: var(--color-brand-ziron-red);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :root {
+    transition: --site-accent 160ms ease-out, --site-mark-accent 160ms ease-out;
+  }
+
+  :root:has([data-shop-hover]:hover) {
+    transition-duration: 460ms;
+  }
+
+  :root::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      circle at var(--shop-ripple-x, 90%) var(--shop-ripple-y, 2rem),
+      transparent max(0px, calc(var(--shop-ripple-radius) - 84px)),
+      color-mix(in srgb, var(--color-brand-ziron-red) 28%, transparent) max(0px, calc(var(--shop-ripple-radius) - 24px)),
+      color-mix(in srgb, var(--color-brand-ceramic) 12%, transparent) var(--shop-ripple-radius),
+      transparent calc(var(--shop-ripple-radius) + 12px)
+    );
+    /* Reset the radius once the ripple has faded to avoid a reverse wave. */
+    transition: opacity 120ms ease-out, --shop-ripple-radius 0s 120ms;
+  }
+
+  :root:has([data-shop-hover]:hover)::after {
+    --shop-ripple-radius: 150vmax;
+    opacity: 1;
+    transition: --shop-ripple-radius 740ms cubic-bezier(0.34, 0.14, 0.4, 1), opacity 90ms ease-out;
+  }
 }
 
 @layer base {

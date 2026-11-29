@@ -419,7 +419,7 @@
   gap: 2rem;
   margin: 0.75rem 0 1rem;
   padding: 0.9rem 1rem 0.9rem 1.25rem;
-  background: var(--color-brand-cyan);
+  background: color-mix(in srgb, var(--color-brand-cyan), var(--color-brand-ceramic) var(--accent-button-hover, 0%));
   color: var(--color-brand-carbon);
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -428,7 +428,7 @@
   line-height: 1;
   text-decoration: none;
   text-transform: uppercase;
-  transition: background-color var(--default-transition-duration) var(--ease-brand), transform var(--default-transition-duration) var(--ease-brand);
+  transition: --accent-button-hover var(--default-transition-duration) var(--ease-brand), transform var(--default-transition-duration) var(--ease-brand);
 }
 
 .contactAction svg {
@@ -449,7 +449,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .contactDetails .contactAction:hover {
-    background: var(--color-brand-ceramic);
+    --accent-button-hover: 100%;
     transform: translate(var(--motion-lift-offset), calc(var(--motion-lift-offset) * -1));
     text-decoration: none;
   }
